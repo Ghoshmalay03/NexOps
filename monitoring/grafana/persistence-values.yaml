@@ -1,0 +1,16 @@
+persistence:
+  enabled: true
+  type: pvc
+  existingClaim: grafana-data
+
+initChownData:
+  enabled: true
+  securityContext:
+    runAsUser: 0
+    runAsNonRoot: false
+    capabilities:
+      add:
+        - CHOWN
+        - DAC_OVERRIDE
+      drop:
+        - ALL
