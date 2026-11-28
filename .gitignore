@@ -91,3 +91,8 @@ Thumbs.db
 *.joblib
 *.pkl
 *.pickle
+# ML module reserved for future development
+ml-service/
+
+# ML module reserved for NexOps v2.0
+ml-service/
