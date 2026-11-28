@@ -1,0 +1,41 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: api-deployment
+  labels:
+    app: autoscaling-api
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: autoscaling-api
+
+  template:
+    metadata:
+      labels:
+        app: autoscaling-api
+
+    spec:
+      containers:
+        - name: api-container
+          image: autoscaling-api:v1
+          imagePullPolicy: Never
+
+          env:
+            - name: WORKER_URL
+              value: "http://worker-service:8000"
+
+          ports:
+            - containerPort: 8080
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

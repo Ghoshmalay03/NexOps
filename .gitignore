@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+.py[cod]
+.venv/
+venv/
+.env
+#Machine Learning
+*.pkl
+*.joblib
+#Terraform
+.terraform/
+.tfstate
+.tfstate.*
+.tfvars
+!example.tfvars
+crash.log
+#Docker
+*.log
+# IDE
+.vscode/
+.idea/
+# OS
+.DS_Store
+Thumb.db
+# NEXOPS Kubernetes credentials
+nexops-secrets/
+k8s-credentials/
+**/kubernetes-token
+*.token
+# Node.js
+node_modules/
+dist/
+build/
+.next/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*secret*.yaml
+*secret*.yml
+*credentials*.json
+kubeconfig
+*tfstate*
+.terraform/
+
+# Database and backup files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+backups/
+
+# Downloaded binaries and installers
+minikube-linux-amd64
+nodesource_setup.sh
+*.exe
+
+# Logs
+*.log
+logs/
+
+# System files
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+# Temporary source code backups
+*.backup
+*.save
+*.vite-backup
+
+# Duplicate dataset backups
+*_backup.csv
+
+# Generated ML models
+*.joblib
+*.pkl
+*.pickle

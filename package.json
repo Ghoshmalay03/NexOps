@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "axios": "^1.21.1",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.81.0",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.1"
+  }
+}

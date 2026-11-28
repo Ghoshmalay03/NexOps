@@ -1,0 +1,33 @@
+
+services:
+  api-service:
+    build:
+      context: ./services/api-service
+    container_name: autoscaling-api
+    ports:
+      - "8081:8080"
+    environment:
+      WORKER_URL: http://worker-service:8000
+      KUBERNETES_API_URL: https://192.168.49.2:8443
+      KUBERNETES_TOKEN_FILE: /var/run/secrets/kubernetes.io/serviceaccount/token
+      KUBERNETES_CA_FILE: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    volumes:
+      - /home/malay/nexops-secrets/kubernetes-token:/var/run/secrets/kubernetes.io/serviceaccount/token:ro
+      - /home/malay/nexops-secrets/ca.crt:/var/run/secrets/kubernetes.io/serviceaccount/ca.crt:ro
+    depends_on:
+      - worker-service
+    networks:
+      - default
+      - minikube
+    restart: unless-stopped
+
+  worker-service:
+    build:
+      context: ./services/worker-service
+    container_name: autoscaling-worker
+    restart: unless-stopped
+
+networks:
+  minikube:
+    external: true
+    name: minikube
