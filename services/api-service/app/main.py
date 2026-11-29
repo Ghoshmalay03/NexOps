@@ -53,20 +53,32 @@ class JobRequest(BaseModel):
 
 @app.middleware("http")
 async def monitor_requests(request: Request, call_next):
-    start_time = time.time()
-    response = await call_next(request)
-    duration = time.time() - start_time
 
-    REQUEST_COUNT.labels(
-        method=request.method,
-        endpoint=request.url.path,
-        http_status=response.status_code
-    ).inc()
+    # Exclude internal monitoring traffic
+    if request.url.path in {"/health", "/metrics"}:
+        return await call_next(request)
 
-    REQUEST_LATENCY.observe(duration)
+    start_time = time.perf_counter()
+    status_code = 500
 
-    return response
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        return response
 
+    finally:
+        duration = time.perf_counter() - start_time
+
+        route = request.scope.get("route")
+        endpoint = getattr(route, "path", None) or "unmatched"
+
+        REQUEST_COUNT.labels(
+            method=request.method,
+            endpoint=endpoint,
+            http_status=str(status_code)
+        ).inc()
+
+        REQUEST_LATENCY.observe(duration)
 
 @app.get("/")
 def home():

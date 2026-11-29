@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: api-container
-          image: autoscaling-api:v1
+          image: autoscaling-api:v2
           imagePullPolicy: Never
 
           env:
