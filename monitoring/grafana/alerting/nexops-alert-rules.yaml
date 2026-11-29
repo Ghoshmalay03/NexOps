@@ -1,0 +1,398 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: nexops-infrastructure
+      folder: NexOps Alerts
+      interval: 30s
+      rules:
+        - uid: cg5slri3v8d8gb
+          title: NexOps - Container Restart Detected
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg5p44l52w9vkb
+              model:
+                editorMode: code
+                expr: "increase(\r\n  kube_pod_container_status_restarts_total{\r\n    namespace=\"default\",\r\n    container=~\"api-container|worker-container\"\r\n  }[5m]\r\n)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: ai-autoscaling-monitoring
+          panelId: 8
+          noDataState: NoData
+          execErrState: Error
+          annotations:
+            __dashboardUid__: ai-autoscaling-monitoring
+            __panelId__: "8"
+            description: |-
+                Container {{ $labels.container }} in pod {{ $labels.pod }} has restarted within the last 5 minutes.
+
+                Kubernetes self-healing may have been triggered.
+
+                Investigate container logs, health probes and Kubernetes events.
+            summary: NexOps - Kubernetes Container Restart Detected
+          labels:
+            component: kubernetes
+            project: nexops
+            severity: warning
+          isPaused: false
+          notification_settings:
+            receiver: NexOps Email Alerts
+        - uid: fg5sntuflr4e8e
+          title: NexOps - High CPU Usage
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg5p44l52w9vkb
+              model:
+                editorMode: code
+                expr: "100 *\r\nsum by (namespace, pod, container) (\r\n  rate(container_cpu_usage_seconds_total{\r\n    namespace=\"default\",\r\n    container=~\"api-container|worker-container\"\r\n  }[2m])\r\n)\r\n/\r\nmax by (namespace, pod, container) (\r\n  kube_pod_container_resource_requests{\r\n    namespace=\"default\",\r\n    container=~\"api-container|worker-container\",\r\n    resource=\"cpu\"\r\n  }\r\n)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 80
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: ai-autoscaling-monitoring
+          panelId: 4
+          noDataState: NoData
+          execErrState: Error
+          for: 2m
+          annotations:
+            __dashboardUid__: ai-autoscaling-monitoring
+            __panelId__: "4"
+            description: |-
+                Container {{ $labels.container }} in pod {{ $labels.pod }} is consuming more than 80% of its requested CPU.
+
+                High CPU utilization has persisted for at least two minutes.
+
+                Investigate application workload, resource allocation and horizontal pod autoscaling.
+            summary: NexOps - High CPU Utilization
+          labels:
+            component: kubernetes
+            project: nexops
+            severity: warning
+          isPaused: false
+          notification_settings:
+            receiver: NexOps Email Alerts
+        - uid: eg5so84g223ggd
+          title: NexOps - High Memory Usage
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg5p44l52w9vkb
+              model:
+                editorMode: code
+                expr: "100 *\r\nmax by (namespace, pod, container) (\r\n  container_memory_working_set_bytes{\r\n    namespace=\"default\",\r\n    container=~\"api-container|worker-container\"\r\n  }\r\n)\r\n/\r\nmax by (namespace, pod, container) (\r\n  kube_pod_container_resource_limits{\r\n    namespace=\"default\",\r\n    container=~\"api-container|worker-container\",\r\n    resource=\"memory\"\r\n  }\r\n)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 85
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: ai-autoscaling-monitoring
+          panelId: 5
+          noDataState: NoData
+          execErrState: Error
+          for: 2m
+          annotations:
+            __dashboardUid__: ai-autoscaling-monitoring
+            __panelId__: "5"
+            description: |-
+                Container {{ $labels.container }} in pod {{ $labels.pod }} is consuming more than 85% of its configured memory limit.
+
+                High memory utilization has persisted for at least two minutes.
+
+                Investigate excessive memory consumption, memory leaks and potential OOMKilled failures.
+            summary: NexOps - High Memory Utilization
+          labels:
+            component: kubernetes
+            project: nexops
+            severity: warning
+          isPaused: false
+          notification_settings:
+            receiver: NexOps Email Alerts
+        - uid: dg5sp0du9q2gwe
+          title: NexOps - Application Down
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg5p44l52w9vkb
+              model:
+                editorMode: code
+                expr: "1 - (\r\n  max(up{\r\n    namespace=\"default\",\r\n    service=\"api-service\"\r\n  })\r\n  or vector(0)\r\n)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: ai-autoscaling-monitoring
+          panelId: 2
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          annotations:
+            __dashboardUid__: ai-autoscaling-monitoring
+            __panelId__: "2"
+            description: |-
+                No healthy NexOps API Prometheus scrape target has been detected for at least one minute.
+
+                Severity: CRITICAL
+
+                Investigate API pod health, Kubernetes deployment status, service connectivity and application logs.
+
+                Immediate administrator attention is required.
+            summary: NexOps - API Service Unavailable
+          labels:
+            component: kubernetes
+            project: nexops
+            severity: critical
+          isPaused: false
+          notification_settings:
+            receiver: NexOps Email Alerts
+        - uid: dg5spaoallypsa
+          title: NexOps - Deployment Unavailable
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg5p44l52w9vkb
+              model:
+                editorMode: code
+                expr: "max by (namespace, deployment) (\r\n  kube_deployment_spec_replicas{\r\n    namespace=\"default\",\r\n    deployment=~\"api-deployment|worker-deployment\"\r\n  }\r\n)\r\n-\r\nmax by (namespace, deployment) (\r\n  kube_deployment_status_replicas_available{\r\n    namespace=\"default\",\r\n    deployment=~\"api-deployment|worker-deployment\"\r\n  }\r\n)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: ai-autoscaling-monitoring
+          panelId: 7
+          noDataState: NoData
+          execErrState: Error
+          for: 2m
+          annotations:
+            __dashboardUid__: ai-autoscaling-monitoring
+            __panelId__: "7"
+            description: |-
+                Deployment {{ $labels.deployment }} in namespace {{ $labels.namespace }} has fewer available replicas than its desired replica count.
+
+                This condition has persisted for at least two minutes.
+
+                Investigate unhealthy pods, scheduling issues, resource constraints, container failures and Kubernetes health probes.
+            summary: NexOps - Insufficient Available Replicas
+          labels:
+            component: kubernetes
+            project: nexops
+            severity: critical
+          isPaused: false
+          notification_settings:
+            receiver: NexOps Email Alerts
+        - uid: fg5spn5b218n4f
+          title: NexOps - HPA Maximum Capacity
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: bg5p44l52w9vkb
+              model:
+                editorMode: code
+                expr: "max by (namespace, horizontalpodautoscaler) (\r\n  kube_horizontalpodautoscaler_status_current_replicas{\r\n    namespace=\"default\",\r\n    horizontalpodautoscaler=\"api-hpa\"\r\n  }\r\n)\r\n>= bool\r\nmax by (namespace, horizontalpodautoscaler) (\r\n  kube_horizontalpodautoscaler_spec_max_replicas{\r\n    namespace=\"default\",\r\n    horizontalpodautoscaler=\"api-hpa\"\r\n  }\r\n)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: ai-autoscaling-monitoring
+          panelId: 6
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: ai-autoscaling-monitoring
+            __panelId__: "6"
+            description: |-
+                Horizontal Pod Autoscaler {{ $labels.horizontalpodautoscaler }} in namespace {{ $labels.namespace }} has reached its maximum configured replica count.
+
+                This condition has persisted for at least five minutes.
+
+                Investigate application workload, resource utilization, scaling policies and available infrastructure capacity.
+            summary: NexOps - HPA Maximum Capacity Reached
+          labels:
+            component: kubernetes
+            project: nexops
+            severity: warning
+          isPaused: false
+          notification_settings:
+            receiver: NexOps Email Alerts
