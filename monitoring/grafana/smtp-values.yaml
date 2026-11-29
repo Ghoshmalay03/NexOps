@@ -1,0 +1,20 @@
+deploymentStrategy:
+  type: Recreate
+  rollingUpdate: null
+
+grafana.ini:
+  smtp:
+    enabled: true
+    host: smtp.gmail.com:587
+    user: malayghosh2003.mg@gmail.com
+    password: "$__env{GF_SMTP_PASSWORD}"
+    from_address: malayghosh2003.mg@gmail.com
+    from_name: NEXOPS
+    startTLS_policy: MandatoryStartTLS
+    skip_verify: false
+
+envValueFrom:
+  GF_SMTP_PASSWORD:
+    secretKeyRef:
+      name: grafana-smtp
+      key: smtp-password
