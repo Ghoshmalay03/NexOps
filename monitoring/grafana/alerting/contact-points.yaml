@@ -1,0 +1,19 @@
+apiVersion: 1
+contactPoints:
+    - orgId: 1
+      name: NexOps Email Alerts
+      receivers:
+        - uid: bg5ph2uh5wcg0c
+          type: email
+          settings:
+            addresses: malayghosh2003.mg@gmail.com
+            singleEmail: true
+          disableResolveMessage: false
+    - orgId: 1
+      name: email receiver
+      receivers:
+        - uid: ""
+          type: email
+          settings:
+            addresses: <example@email.com>
+          disableResolveMessage: false
