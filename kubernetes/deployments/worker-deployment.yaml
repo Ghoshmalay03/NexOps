@@ -20,6 +20,8 @@ spec:
         app: autoscaling-worker
 
     spec:
+      serviceAccountName: nexops-worker-sa
+      automountServiceAccountToken: false
       containers:
         - name: worker-container
           image: autoscaling-worker:v1

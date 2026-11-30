@@ -265,7 +265,7 @@ def get_kubernetes_namespaces():
 def get_infrastructure_metrics():
     prometheus_url = os.getenv(
         "PROMETHEUS_URL",
-        "http://192.168.49.1:9090"
+        "http://prometheus-server.monitoring.svc.cluster.local:80"
     )
 
     def query_prometheus(query):

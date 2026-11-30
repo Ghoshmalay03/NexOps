@@ -20,17 +20,24 @@ spec:
         app: autoscaling-api
 
     spec:
+      serviceAccountName: nexops-reader
+      automountServiceAccountToken: true
+
       containers:
         - name: api-container
-          image: autoscaling-api:v2
+          image: autoscaling-api:v3
           imagePullPolicy: Never
 
           env:
             - name: WORKER_URL
               value: "http://worker-service:8000"
 
+            - name: PROMETHEUS_URL
+              value: "http://prometheus-server.monitoring.svc.cluster.local:80"
+
           ports:
             - containerPort: 8080
+
           startupProbe:
             httpGet:
               path: /health
