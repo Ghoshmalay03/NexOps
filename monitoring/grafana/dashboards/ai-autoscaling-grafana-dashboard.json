@@ -19,7 +19,6 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
-  "id": 0,
   "links": [],
   "panels": [
     {
@@ -27,7 +26,7 @@
         "type": "prometheus",
         "uid": "bg5p44l52w9vkb"
       },
-      "description": "Distribution of application HTTP response codes",
+      "description": "HTTP response distribution. No data is normal when no application requests occur in the selected period.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -175,7 +174,7 @@
         "type": "prometheus",
         "uid": "bg5p44l52w9vkb"
       },
-      "description": "Total application requests during the selected time range",
+      "description": "Estimated application requests in the selected period. Zero indicates no recorded application traffic.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -246,7 +245,7 @@
         "type": "prometheus",
         "uid": "bg5p44l52w9vkb"
       },
-      "description": "Percentage of HTTP requests resulting in server-side errors",
+      "description": "Percentage of server-side errors during application traffic. HTTP 404 responses are excluded from server errors.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -350,7 +349,7 @@
         "type": "prometheus",
         "uid": "bg5p44l52w9vkb"
       },
-      "description": "95th percentile API request processing time",
+      "description": "Estimated 95th percentile response latency. Requires recent application traffic.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -449,7 +448,7 @@
         "type": "prometheus",
         "uid": "bg5p44l52w9vkb"
       },
-      "description": "Average API request processing time in milliseconds",
+      "description": "Average API response latency. No data during idle periods is expected.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -548,7 +547,7 @@
         "type": "prometheus",
         "uid": "bg5p44l52w9vkb"
       },
-      "description": "Real-time application HTTP requests per second",
+      "description": "Application requests per second, excluding health checks and metrics scrapes.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1436,7 +1435,7 @@
     "list": []
   },
   "time": {
-    "from": "now-15m",
+    "from": "now-1h",
     "to": "now"
   },
   "timepicker": {
