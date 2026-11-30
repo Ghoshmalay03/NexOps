@@ -1,0 +1,32 @@
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+
+    providers:
+      - name: nexops
+        orgId: 1
+        folder: ""
+        type: file
+        disableDeletion: true
+        editable: true
+        allowUiUpdates: false
+        updateIntervalSeconds: 30
+
+        options:
+          path: /var/lib/grafana/dashboards/nexops
+
+dashboardsConfigMaps:
+  nexops: nexops-grafana-dashboard
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+
+    datasources:
+      - name: prometheus
+        uid: bg5p44l52w9vkb
+        type: prometheus
+        access: proxy
+        url: http://prometheus-server.monitoring.svc.cluster.local:80
+        isDefault: true
+        editable: false
