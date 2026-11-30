@@ -1,0 +1,9 @@
+extraVolumes:
+  - name: nexops-alerting
+    configMap:
+      name: nexops-grafana-alerting
+
+extraVolumeMounts:
+  - name: nexops-alerting
+    mountPath: /etc/grafana/provisioning/alerting
+    readOnly: true
