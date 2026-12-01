@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/nexops-api': {
-        target: 'http://127.0.0.1:8082',
+        target: process.env.NEXOPS_API_TARGET || 'http://127.0.0.1:8082',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/nexops-api/, ''),
       },
