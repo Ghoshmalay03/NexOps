@@ -16,6 +16,11 @@ pipeline {
             defaultValue: false,
             description: 'Deploy to Minikube after validation'
         )
+        booleanParam(
+            name: 'TEST_ROLLBACK',
+            defaultValue: false,
+            description: 'Simulate a failure to test automatic rollback'
+        )
     }
 
     environment {

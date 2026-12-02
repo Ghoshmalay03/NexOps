@@ -120,6 +120,13 @@ attempted = []
 
 dry_run = os.environ.get("DEPLOY", "false").lower() != "true"
 
+test_rollback = (
+    os.environ.get("TEST_ROLLBACK", "false").lower() == "true"
+)
+
+if test_rollback and dry_run:
+    raise RuntimeError("Rollback testing requires DEPLOY=true")
+
 try:
     for deployment, container, repository in TARGETS:
         current = get_deployment(deployment)
@@ -151,6 +158,14 @@ try:
         print("Deployment dry run successful.")
     else:
         smoke_test()
+
+        if test_rollback:
+            print(
+                "CONTROLLED FAILURE: Testing automatic rollback",
+                flush=True
+            )
+            raise RuntimeError("Intentional rollback test failure")
+
         print("NexOps deployment successful.")
 
 except Exception:
