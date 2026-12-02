@@ -20,7 +20,7 @@ pipeline {
 
     environment {
         DOCKER_HOST = 'unix:///run/user/1003/docker.sock'
-        REGISTRY = '127.0.0.1:32770'
+        REGISTRY = '192.168.49.2:5000'
         KUBECONFIG = '/home/nexops-ci/.kube/config'
         NEXOPS_API_URL = 'http://192.168.49.2:30080'
     }
