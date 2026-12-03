@@ -1,0 +1,11 @@
+[Unit]
+Description=Automatically renew NexOps Jenkins token
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*-*-* 00,06,12,18:00:00
+Persistent=true
+Unit=nexops-token-renewal.service
+
+[Install]
+WantedBy=timers.target
