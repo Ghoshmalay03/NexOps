@@ -1,4 +1,3 @@
-
 pipeline {
     agent {
         label 'nexops-agent'
@@ -10,15 +9,16 @@ pipeline {
         timestamps()
     }
 
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
     parameters {
         booleanParam(
             name: 'DEPLOY',
             defaultValue: false,
             description: 'Deploy to Minikube after validation'
         )
-    triggers {
-        pollSCM('H/5 * * * *')
-    }
 
         booleanParam(
             name: 'TEST_ROLLBACK',
@@ -26,7 +26,6 @@ pipeline {
             description: 'Simulate a failure to test automatic rollback'
         )
     }
-
     environment {
         DOCKER_HOST = 'unix:///run/user/1003/docker.sock'
         REGISTRY = '192.168.49.2:5000'
