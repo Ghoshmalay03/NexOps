@@ -16,6 +16,10 @@ pipeline {
             defaultValue: false,
             description: 'Deploy to Minikube after validation'
         )
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
         booleanParam(
             name: 'TEST_ROLLBACK',
             defaultValue: false,
